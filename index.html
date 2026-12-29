@@ -1,1397 +1,203 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>XI PPLG - UNIVERSE</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/index.css" />
-    <link rel="icon" type="image/png" href="./assets/ic32.png" />
-  </head>
-
-  <body class="min-h-screen grid-bg">
-    <div
-      class="fixed inset-0 pointer-events-none overflow-hidden"
-      aria-hidden="true"
-    >
-      <svg
-        class="star"
-        style="top: 10%; left: 5%; animation-delay: 0s"
-        viewBox="0 0 24 24"
-        fill="#FEE440"
-        stroke="#2D2D2D"
-        stroke-width="2"
-      >
-        <polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" />
-      </svg>
-      <svg
-        class="star"
-        style="top: 20%; right: 10%; animation-delay: 0.5s"
-        viewBox="0 0 24 24"
-        fill="#00F5D4"
-        stroke="#2D2D2D"
-        stroke-width="2"
-      >
-        <polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" />
-      </svg>
-      <svg
-        class="star"
-        style="top: 60%; left: 8%; animation-delay: 1s"
-        viewBox="0 0 24 24"
-        fill="#F15BB5"
-        stroke="#2D2D2D"
-        stroke-width="2"
-      >
-        <polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" />
-      </svg>
-      <svg
-        class="star"
-        style="top: 75%; right: 5%; animation-delay: 1.5s"
-        viewBox="0 0 24 24"
-        fill="#9B5DE5"
-        stroke="#2D2D2D"
-        stroke-width="2"
-      >
-        <polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" />
-      </svg>
+<head>
+<meta charset="utf-8">
+<title>PPLG Samsung '24–'27 | Segera Dibuka</title>
+<meta name="description" content="Arsip kenangan PPLG Samsung 2024–2027 SMKN 2 Pekanbaru. Dibuka pada 1 Maret 2027.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="./assets/ic32.png">
+<style>
+@font-face{font-family:"Inter Tight";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5.2.7/files/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.2.8/files/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#f5f2ed;--ink:#1c1c1e;--soft:#6f6c68;--line:#e2ded6;--hot:#f0391f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Inter Tight",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+body{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100dvh;text-align:center;
+  padding:clamp(28px,6vw,64px) clamp(18px,4vw,36px) 72px;
+}
+h1{
+  margin:0 0 14px;
+  font-size:clamp(40px,7.4vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:500;
+}
+h1 em{
+  font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--hot);letter-spacing:-.02em;
+}
+.sub{
+  margin:0 auto;max-width:44ch;color:var(--soft);
+  font-size:clamp(15px,1.4vw,18px);line-height:1.58;
+}
+.sub strong{color:var(--ink);font-weight:600}
+.timer{
+  margin:clamp(28px,4.5vh,42px) auto 0;
+  display:grid;grid-template-columns:repeat(4,minmax(68px,116px));
+  gap:clamp(8px,1.6vw,16px);
+  width:min(100%,512px);
+}
+.unit{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:clamp(14px,2.2vh,22px) 8px clamp(12px,1.8vh,18px);
+  box-shadow:0 10px 28px rgba(28,28,30,.05);
+}
+.num{
+  display:block;font-size:clamp(28px,4.5vw,54px);line-height:1;
+  font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.unit:last-child .num{color:var(--hot)}
+.lbl{
+  display:block;margin-top:8px;font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--soft);
+}
+.date-note{margin-top:22px;font-size:13.5px;color:var(--soft)}
+.done-cta{
+  margin-top:28px;display:inline-flex;align-items:center;gap:8px;
+  background:var(--hot);color:#fff;text-decoration:none;
+  padding:0 24px;min-height:48px;border-radius:99px;font-weight:500;font-size:15px;
+  transition:transform .2s,background .2s;
+}
+.done-cta:hover{transform:translateY(-1px);background:#d82f17}
+.done-cta[hidden]{display:none}
+footer{
+  position:fixed;bottom:16px;left:0;right:0;
+  font-size:12.5px;color:#8e8a84;padding:0 18px;user-select:none;cursor:default;
+}
+.pw-modal{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(28,28,30,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;place-items:center;padding:18px;
+}
+.pw-modal[hidden]{display:none}
+.pw-box{
+  width:min(100%,340px);background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:22px;text-align:left;
+  box-shadow:0 24px 64px rgba(28,28,30,.22);
+}
+.pw-box h2{margin:0 0 4px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.pw-box p{margin:0 0 14px;font-size:13px;color:var(--soft)}
+.pw-row{display:flex;gap:8px}
+.pw-in{
+  flex:1;min-width:0;padding:10px 13px;border-radius:12px;
+  border:1.5px solid var(--line);background:#faf9f6;font:inherit;font-size:14px;outline:none;
+}
+.pw-in:focus{border-color:var(--ink);background:#fff}
+.pw-btn{
+  padding:0 16px;min-height:42px;border:0;border-radius:12px;
+  background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;
+}
+.pw-btn:hover{background:#000}
+.pw-err{min-height:18px;margin-top:8px;font-size:12.5px;color:var(--hot)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pw-box.shake{animation:shake .24s ease 2}
+@media(max-width:480px){
+  .timer{grid-template-columns:repeat(4,1fr);gap:8px}
+  .unit{border-radius:14px;padding:13px 4px 11px}
+  .lbl{font-size:10px;letter-spacing:.07em}
+}
+</style>
+</head>
+<body>
+  <main>
+    <h1>Belum waktunya<br><em>dibuka.</em></h1>
+    <p class="sub">Semua foto, video, dan cerita kelas lagi disimpan rapi di sini. Website ini baru kebuka pas <strong>1 Maret 2027</strong>.</p>
+    <div class="timer" aria-live="off">
+      <div class="unit"><span class="num" id="d">--</span><span class="lbl">Hari</span></div>
+      <div class="unit"><span class="num" id="h">--</span><span class="lbl">Jam</span></div>
+      <div class="unit"><span class="num" id="m">--</span><span class="lbl">Menit</span></div>
+      <div class="unit"><span class="num" id="s">--</span><span class="lbl">Detik</span></div>
     </div>
+    <p class="date-note" id="dateNote">Dibuka pada Senin, 1 Maret 2027 pukul 00:00 WIB</p>
+    <a class="done-cta" id="openBtn" href="./index.html" hidden>Buka Album PPLG Samsung →</a>
+  </main>
+  <footer id="pgFoot">SMKN 2 Pekanbaru, Pengembangan Perangkat Lunak &amp; Gim</footer>
 
-    <div
-      id="bootScreen"
-      class="fixed inset-0 bg-black z-[9999] flex items-center justify-center"
-    >
-      <div class="text-center">
-        <div class="font-pixel text-4xl md:text-6xl text-white mb-8">
-          PPLG UNIVERSE
-        </div>
-        <div
-          class="w-64 h-6 border-4 border-white rounded-full mx-auto overflow-hidden"
-        >
-          <div
-            id="bootProgress"
-            class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 rounded-full"
-            style="width: 0%; transition: width 0.1s linear"
-          ></div>
-        </div>
-        <div id="bootText" class="font-pixel text-lg text-gray-400 mt-4">
-          Loading system...
-        </div>
+  <div class="pw-modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-label="Akses khusus">
+    <form class="pw-box" id="pwForm" autocomplete="off">
+      <h2>Akses khusus</h2>
+      <p>Masukkan kode rahasia untuk masuk sebelum waktunya.</p>
+      <div class="pw-row">
+        <input class="pw-in" id="pwInput" type="password" placeholder="Kode rahasia…" autocomplete="off">
+        <button class="pw-btn" type="submit">Masuk</button>
       </div>
-    </div>
+      <div class="pw-err" id="pwErr"></div>
+    </form>
+  </div>
 
-    <main id="mainContent" class="opacity-0 transition-opacity duration-500">
-      <section class="min-h-screen flex items-center justify-center p-4 md:p-8">
-        <div
-          class="window-y2k w-full max-w-5xl animate-slideUp"
-          style="animation-delay: 0.3s"
-        >
-          <div class="title-bar-y2k">
-            <div class="flex items-center gap-3">
-              <div
-                class="w-6 h-6 border-2 border-white rounded-md bg-white/20 flex items-center justify-center"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
-                  <rect x="3" y="3" width="7" height="7" />
-                  <rect x="14" y="3" width="7" height="7" />
-                  <rect x="3" y="14" width="7" height="7" />
-                  <rect x="14" y="14" width="7" height="7" />
-                </svg>
-              </div>
-              <span class="font-pixel text-lg text-white drop-shadow-md"
-                >XI PPLG - Homepage.exe</span
-              >
-            </div>
-            <div class="flex gap-2">
-              <button class="win-btn win-btn-min" aria-label="Minimize">
-                <svg
-                  width="12"
-                  height="2"
-                  viewBox="0 0 12 2"
-                  fill="currentColor"
-                >
-                  <rect width="12" height="2" />
-                </svg>
-              </button>
-              <button class="win-btn win-btn-max" aria-label="Maximize">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="1" y="1" width="10" height="10" />
-                </svg>
-              </button>
-              <button class="win-btn win-btn-close" aria-label="Close">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="3"
-                >
-                  <path d="M6 6l12 12M6 18L18 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
+<script>
+(() => {
+  const UNLOCK_MS = Date.parse('2027-03-01T00:00:00+07:00');
+  let offset = 0;
+  const pad2 = n => String(Math.max(0, n)).padStart(2, '0');
+  const el = id => document.getElementById(id);
 
-          <div class="p-6 md:p-10 bg-white/80 backdrop-blur-sm">
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <div
-                  class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-pixel px-4 py-2 rounded-full border-2 border-[var(--outline)] text-sm mb-6 shadow-lg"
-                >
-                  <span
-                    class="w-2 h-2 bg-white rounded-full animate-pulse"
-                  ></span>
-                  Tahun Ajaran 2025-2026
-                </div>
-                <h1
-                  class="font-pixel text-4xl md:text-6xl text-[var(--text-dark)] mb-4 leading-tight"
-                >
-                  XI
-                  <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500"
-                    >PPLG</span
-                  >
-                </h1>
-                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
-                  Pengembangan Perangkat Lunak dan Gim - Membekali siswa dengan
-                  keterampilan coding, pengembangan aplikasi, dan teknologi
-                  digital untuk masa depan.
-                </p>
-                <div class="flex flex-wrap gap-3">
-                  <button
-                    class="btn-y2k btn-primary"
-                    onclick="scrollToSection('struktur')"
-                  >
-                    Explore Class
-                  </button>
-                </div>
-              </div>
+  function tick() {
+    const diff = UNLOCK_MS - (Date.now() + offset);
+    if (diff <= 0) {
+      el('d').textContent = '0';
+      el('h').textContent = '00';
+      el('m').textContent = '00';
+      el('s').textContent = '00';
+      el('dateNote').textContent = 'Waktunya sudah tiba.';
+      el('openBtn').hidden = false;
+      return true;
+    }
+    const sec = Math.floor(diff / 1000);
+    el('d').textContent = String(Math.floor(sec / 86400));
+    el('h').textContent = pad2(Math.floor((sec % 86400) / 3600));
+    el('m').textContent = pad2(Math.floor((sec % 3600) / 60));
+    el('s').textContent = pad2(sec % 60);
+    return false;
+  }
 
-              <div class="relative">
-                <div class="grid grid-cols-2 gap-4">
-                  <div class="role-card-y2k">
-                    <div class="text-3xl font-bold text-purple-500 font-pixel">
-                      39
-                    </div>
-                    <div class="text-sm text-gray-500 mt-1">Siswa Aktif</div>
-                  </div>
-                  <div class="role-card-y2k">
-                    <div class="text-3xl font-bold text-pink-500 font-pixel">
-                      12
-                    </div>
-                    <div class="text-sm text-gray-500 mt-1">Pengurus</div>
-                  </div>
-                  <div class="role-card-y2k">
-                    <div class="text-3xl font-bold text-teal-500 font-pixel">
-                      5+
-                    </div>
-                    <div class="text-sm text-gray-500 mt-1">Proyek</div>
-                  </div>
-                  <div class="role-card-y2k">
-                    <div class="text-3xl font-bold text-orange-500 font-pixel">
-                      A
-                    </div>
-                    <div class="text-sm text-gray-500 mt-1">Akreditasi</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+  if (!tick()) {
+    const iv = setInterval(() => { if (tick()) clearInterval(iv); }, 1000);
+  }
 
-      <section class="py-8 px-4">
-        <div class="max-w-6xl mx-auto">
-          <div class="flex flex-wrap justify-center gap-4 md:gap-8">
-            <div
-              class="desktop-icon animate-popIn"
-              style="animation-delay: 0.4s"
-              onclick="scrollToSection('struktur')"
-            >
-              <div
-                class="icon-container bg-gradient-to-br from-purple-300 to-purple-500"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="white"
-                  stroke="white"
-                  stroke-width="1"
-                >
-                  <circle cx="12" cy="7" r="4" />
-                  <path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2" />
-                </svg>
-              </div>
-              <span class="font-pixel text-sm text-center">Struktur</span>
-            </div>
-            <div
-              class="desktop-icon animate-popIn"
-              style="animation-delay: 0.5s"
-              onclick="scrollToSection('piket')"
-            >
-              <div
-                class="icon-container bg-gradient-to-br from-teal-300 to-teal-500"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="white"
-                  stroke="white"
-                  stroke-width="1"
-                >
-                  <rect x="3" y="4" width="18" height="18" rx="2" />
-                  <path d="M3 10h18" />
-                  <path d="M8 2v4" />
-                  <path d="M16 2v4" />
-                </svg>
-              </div>
-              <span class="font-pixel text-sm text-center">Piket</span>
-            </div>
+  fetch(location.pathname || './', { method: 'HEAD', cache: 'no-store' })
+    .then(r => {
+      const h = r.headers.get('date');
+      if (!h) return;
+      const srv = Date.parse(h);
+      if (Number.isFinite(srv)) { offset = srv - Date.now(); tick(); }
+    })
+    .catch(() => {});
 
-            <div
-              class="desktop-icon animate-popIn"
-              style="animation-delay: 0.6s"
-              onclick="scrollToSection('chat')"
-            >
-              <div
-                class="icon-container bg-gradient-to-br from-pink-300 to-pink-500 relative"
-              >
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
-                  <path
-                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-                  />
-                </svg>
-                <span
-                  class="absolute top-1 right-1 w-3 h-3 bg-green-400 border-2 border-white rounded-full animate-pulse"
-                ></span>
-              </div>
-              <span class="font-pixel text-sm text-center">Chat</span>
-            </div>
-            <div
-              class="desktop-icon animate-popIn"
-              style="animation-delay: 0.7s"
-              onclick="window.location.href = './games.html'"
-            >
-              <div
-                class="icon-container bg-gradient-to-br from-orange-300 to-orange-500"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="white"
-                  stroke="white"
-                  stroke-width="1"
-                >
-                  <rect x="2" y="6" width="20" height="12" rx="2" />
-                  <path d="M6 12h4" />
-                  <path d="M8 10v4" />
-                  <circle cx="17" cy="10" r="1" />
-                  <circle cx="15" cy="12" r="1" />
-                </svg>
-              </div>
-              <span class="font-pixel text-sm text-center">Games</span>
-            </div>
+  // Hidden 5x tap on footer opens sleek password modal
+  const SECRET = 'pplg2427';
+  const modal = el('pwModal'), form = el('pwForm'), inp = el('pwInput'), err = el('pwErr');
+  let taps = 0, tapTimer = null;
 
-            <div
-              class="desktop-icon animate-popIn"
-              style="animation-delay: 0.8s"
-              onclick="window.location.href = './materi.html'"
-            >
-              <div
-                class="icon-container bg-gradient-to-br from-purple-300 to-purple-500"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="white"
-                  stroke="white"
-                  stroke-width="1"
-                >
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                  <path
-                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
-                  />
-                  <path d="M8 7h8" />
-                  <path d="M8 11h6" />
-                  <path d="M8 15h4" />
-                </svg>
-              </div>
-              <span class="font-pixel text-sm text-center">Materi</span>
-            </div>
-          </div>
-        </div>
-      </section>
+  const openModal = () => {
+    modal.hidden = false;
+    err.textContent = '';
+    inp.value = '';
+    setTimeout(() => inp.focus(), 40);
+  };
+  const closeModal = () => { modal.hidden = true; };
 
-      <section id="struktur" class="py-16 px-4">
-        <div class="max-w-5xl mx-auto">
-          <div class="window-y2k">
-            <div
-              class="title-bar-y2k"
-              style="background: linear-gradient(90deg, #9b5de5, #f15bb5)"
-            >
-              <span class="font-pixel text-lg text-white drop-shadow-md"
-                >Struktur_Kelas.exe</span
-              >
-              <div class="flex gap-2">
-                <button class="win-btn win-btn-min">
-                  <svg
-                    width="12"
-                    height="2"
-                    viewBox="0 0 12 2"
-                    fill="currentColor"
-                  >
-                    <rect width="12" height="2" />
-                  </svg>
-                </button>
-                <button class="win-btn win-btn-close">
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="3"
-                  >
-                    <path d="M6 6l12 12M6 18L18 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="p-6 md:p-8 bg-white/90">
-              <h2
-                class="font-pixel text-2xl md:text-3xl text-[var(--text-dark)] mb-8 text-center"
-              >
-                Pengurus Kelas
-              </h2>
-              <div class="flex justify-center mb-8">
-                <div
-                  class="role-card-y2k w-full max-w-xs border-l-4 border-purple-500"
-                >
-                  <div
-                    class="w-16 h-16 mx-auto rounded-full border-4 border-purple-500 bg-gradient-to-br from-purple-300 to-purple-500 flex items-center justify-center mb-3"
-                  >
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="white"
-                    >
-                      <circle cx="12" cy="7" r="4" />
-                      <path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2" />
-                    </svg>
-                  </div>
-                  <div
-                    class="font-pixel text-xs text-purple-500 uppercase tracking-wide"
-                  >
-                    Wali Kelas
-                  </div>
-                  <div class="font-bold text-lg text-[var(--text-dark)] mt-1">
-                    Erlina Baharuddin, S.Kom
-                  </div>
-                </div>
-              </div>
-              <div class="grid md:grid-cols-2 gap-4 mb-8">
-                <div class="role-card-y2k border-l-4 border-pink-500">
-                  <div class="font-pixel text-xs text-pink-500">
-                    Ketua Kelas
-                  </div>
-                  <div class="font-bold text-[var(--text-dark)] mt-1">
-                    Zidan Muhammad Sauki
-                  </div>
-                </div>
-                <div class="role-card-y2k border-l-4 border-teal-500">
-                  <div class="font-pixel text-xs text-teal-500">
-                    Wakil Ketua
-                  </div>
-                  <div class="font-bold text-[var(--text-dark)] mt-1">
-                    Zaim Raji Habibi
-                  </div>
-                </div>
-              </div>
-              <div class="grid md:grid-cols-2 gap-4 mb-8">
-                <div
-                  class="bg-purple-50 border-3 border-[var(--outline)] rounded-xl p-4"
-                >
-                  <div class="font-pixel text-sm text-purple-500 mb-3">
-                    Sekretaris
-                  </div>
-                  <div class="space-y-2">
-                    <div class="flex items-center gap-2 text-sm">
-                      <span
-                        class="w-6 h-6 bg-purple-200 rounded-full flex items-center justify-center text-xs font-bold text-purple-600"
-                        >1</span
-                      >
-                      Dzikra Humairo.S
-                    </div>
-                    <div class="flex items-center gap-2 text-sm">
-                      <span
-                        class="w-6 h-6 bg-purple-200 rounded-full flex items-center justify-center text-xs font-bold text-purple-600"
-                        >2</span
-                      >
-                      Rania Larasati Quinn
-                    </div>
-                  </div>
-                </div>
-                <div
-                  class="bg-orange-50 border-3 border-[var(--outline)] rounded-xl p-4"
-                >
-                  <div class="font-pixel text-sm text-orange-500 mb-3">
-                    Bendahara
-                  </div>
-                  <div class="space-y-2">
-                    <div class="flex items-center gap-2 text-sm">
-                      <span
-                        class="w-6 h-6 bg-orange-200 rounded-full flex items-center justify-center text-xs font-bold text-orange-600"
-                        >1</span
-                      >
-                      Khayla Mazaya
-                    </div>
-                    <div class="flex items-center gap-2 text-sm">
-                      <span
-                        class="w-6 h-6 bg-orange-200 rounded-full flex items-center justify-center text-xs font-bold text-orange-600"
-                        >2</span
-                      >
-                      Naila Nurul Dzihni
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="grid md:grid-cols-3 gap-4">
-                <div class="role-card-y2k bg-red-50">
-                  <div class="font-pixel text-xs text-red-500 mb-2">
-                    Seksi Agama
-                  </div>
-                  <div class="text-sm text-[var(--text-dark)]">
-                    <p>Rafiq Al Habib</p>
-                    <p>M Fathul Al-Fath</p>
-                  </div>
-                </div>
-                <div class="role-card-y2k bg-yellow-50">
-                  <div class="font-pixel text-xs text-yellow-600 mb-2">
-                    Seksi Keamanan
-                  </div>
-                  <div class="text-sm text-[var(--text-dark)]">
-                    <p>Abiyyu Athalian</p>
-                    <p>Rafi Hibatullah</p>
-                  </div>
-                </div>
-                <div class="role-card-y2k bg-green-50">
-                  <div class="font-pixel text-xs text-green-500 mb-2">
-                    Seksi Kebersihan
-                  </div>
-                  <div class="text-sm text-[var(--text-dark)]">
-                    <p>Fairuz Dzikri Harofi</p>
-                    <p>Abdul Muhaimin</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+  el('pgFoot').addEventListener('click', () => {
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { taps = 0; }, 1600);
+    if (taps >= 5) { taps = 0; openModal(); }
+  });
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
 
-      <section id="piket" class="py-16 px-4">
-        <div class="max-w-5xl mx-auto">
-          <div class="window-y2k">
-            <div
-              class="title-bar-y2k"
-              style="background: linear-gradient(90deg, #00bbf9, #00f5d4)"
-            >
-              <span class="font-pixel text-lg text-white drop-shadow-md"
-                >Jadwal_Piket.db</span
-              >
-            </div>
-            <div class="p-6 md:p-8 bg-white/90">
-              <div
-                class="flex border-b-3 border-[var(--outline)] mb-6 overflow-x-auto"
-              >
-                <button class="tab-y2k active" data-day="senin">Monday</button>
-                <button class="tab-y2k" data-day="selasa">Tuesday</button>
-                <button class="tab-y2k" data-day="rabu">Wednesday</button>
-                <button class="tab-y2k" data-day="kamis">Thursday</button>
-                <button class="tab-y2k" data-day="jumat">Friday</button>
-              </div>
-              <div id="piketContent"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="chat" class="py-16 px-4">
-        <div class="max-w-5xl mx-auto">
-          <div class="window-y2k">
-            <div
-              class="title-bar-y2k"
-              style="background: linear-gradient(90deg, #f15bb5, #fee440)"
-            >
-              <div class="flex items-center gap-3">
-                <span class="font-pixel text-lg text-white drop-shadow-md"
-                  >Global Messenger</span
-                >
-                <span
-                  class="bg-white/30 px-2 py-1 rounded-full text-xs text-white font-pixel animate-pulse"
-                  >LIVE</span
-                >
-              </div>
-            </div>
-            <div
-              class="p-6 md:p-8 bg-gradient-to-b from-gray-100 to-white min-h-[400px] flex flex-col"
-            >
-              <div
-                id="chatBox"
-                class="flex-1 space-y-4 overflow-y-auto mb-6 pr-2"
-                style="max-height: 350px"
-              >
-                <div class="text-center text-gray-400 font-pixel text-xs py-8">
-                  Memuat data dari Cloud...
-                </div>
-              </div>
-
-              <div
-                class="border-t-3 border-[var(--outline)] pt-4 mt-auto space-y-3"
-              >
-                <div class="flex gap-3 flex-col md:flex-row">
-                  <input
-                    type="text"
-                    id="chatName"
-                    class="input-y2k md:w-1/3 w-full"
-                    placeholder="Nama..."
-                    maxlength="15"
-                  />
-                  <input
-                    type="text"
-                    id="chatMessage"
-                    class="input-y2k flex-1"
-                    placeholder="Ketik pesan..."
-                    maxlength="200"
-                    onkeypress="if (event.key === 'Enter') sendMessage();"
-                  />
-                </div>
-                <div class="flex gap-3 justify-between">
-                  <button class="btn-y2k btn-pink" onclick="sendMessage()">
-                    KIRIM KE CLOUD
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="games" class="py-16 px-4">
-        <div class="max-w-5xl mx-auto">
-          <div class="grid md:grid-cols-2 gap-8">
-            <!-- SPOTIFY PLAYLIST PLAYER - Replacing Tebak Angka -->
-            <div class="window-y2k">
-              <div
-                class="title-bar-y2k"
-                style="background: linear-gradient(90deg, #1db954, #191414)"
-              >
-                <span class="font-pixel text-lg text-white drop-shadow-md"
-                  >Spotify_Playlist.exe</span
-                >
-              </div>
-              <div class="p-4 bg-white/90">
-                <div class="text-center mb-4">
-                  <div
-                    class="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-black text-white font-pixel px-4 py-2 rounded-full border-2 border-[var(--outline)] text-sm mb-2"
-                  >
-                    <span
-                      class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
-                    ></span>
-                    NOW PLAYING
-                  </div>
-                </div>
-
-                <!-- Spotify Embed Player -->
-                <div class="spotify-player-container mb-4">
-                  <iframe
-                    style="border-radius: 12px"
-                    src="https://open.spotify.com/embed/playlist/2Bng8T2V76A2VjubwKDbpw?utm_source=generator&theme=0"
-                    width="100%"
-                    height="352"
-                    frameborder="0"
-                    allowfullscreen=""
-                    allow="
-                      autoplay;
-                      clipboard-write;
-                      encrypted-media;
-                      fullscreen;
-                      picture-in-picture;
-                    "
-                    loading="lazy"
-                    class="rounded-xl border-3 border-[var(--outline)]"
-                  >
-                  </iframe>
-                </div>
-
-                <div class="flex gap-2 justify-center">
-                  <a
-                    href="https://open.spotify.com/playlist/2Bng8T2V76A2VjubwKDbpw?si=82399354b9054178"
-                    target="_blank"
-                    class="btn-y2k bg-[#1DB954] text-white flex items-center gap-2 text-sm py-2 px-4"
-                  >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path
-                        d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"
-                      />
-                    </svg>
-                    <span class="font-pixel">Buka di Spotify</span>
-                  </a>
-                  <button
-                    class="btn-y2k btn-secondary text-sm py-2 px-4"
-                    onclick="
-                      window.open(
-                        'https://open.spotify.com/playlist/2Bng8T2V76A2VjubwKDbpw?si=82399354b9054178',
-                        '_blank',
-                      )
-                    "
-                  >
-                    <span class="font-pixel">Open Web Player</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div id="tools" class="window-y2k">
-              <div
-                class="title-bar-y2k"
-                style="background: linear-gradient(90deg, #00bbf9, #00f5d4)"
-              >
-                <span class="font-pixel text-lg text-white drop-shadow-md"
-                  >Calculator.app</span
-                >
-              </div>
-              <div class="p-6 bg-white/90">
-                <div
-                  id="calcDisplay"
-                  class="bg-gray-100 border-3 border-[var(--outline)] rounded-xl p-4 text-right mb-4 font-pixel text-3xl text-[var(--text-dark)] min-h-[60px] overflow-hidden"
-                >
-                  0
-                </div>
-                <div class="grid grid-cols-4 gap-2">
-                  <button
-                    class="btn-y2k bg-gray-100 text-lg p-3"
-                    onclick="clearCalc()"
-                  >
-                    C</button
-                  ><button
-                    class="btn-y2k bg-gray-100 text-lg p-3"
-                    onclick="appendCalc('(')"
-                  >
-                    (</button
-                  ><button
-                    class="btn-y2k bg-gray-100 text-lg p-3"
-                    onclick="appendCalc(')')"
-                  >
-                    )
-                  </button>
-                  <button
-                    class="btn-y2k btn-pink text-lg p-3"
-                    onclick="appendCalc('/')"
-                  >
-                    /
-                  </button>
-                  <button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('7')"
-                  >
-                    7</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('8')"
-                  >
-                    8</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('9')"
-                  >
-                    9
-                  </button>
-                  <button
-                    class="btn-y2k btn-secondary text-lg p-3"
-                    onclick="appendCalc('*')"
-                  >
-                    x
-                  </button>
-                  <button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('4')"
-                  >
-                    4</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('5')"
-                  >
-                    5</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('6')"
-                  >
-                    6
-                  </button>
-                  <button
-                    class="btn-y2k btn-secondary text-lg p-3"
-                    onclick="appendCalc('-')"
-                  >
-                    -
-                  </button>
-                  <button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('1')"
-                  >
-                    1</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('2')"
-                  >
-                    2</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('3')"
-                  >
-                    3
-                  </button>
-                  <button
-                    class="btn-y2k btn-secondary text-lg p-3"
-                    onclick="appendCalc('+')"
-                  >
-                    +
-                  </button>
-                  <button
-                    class="btn-y2k bg-white text-lg p-3 col-span-2"
-                    onclick="appendCalc('0')"
-                  >
-                    0</button
-                  ><button
-                    class="btn-y2k bg-white text-lg p-3"
-                    onclick="appendCalc('.')"
-                  >
-                    .</button
-                  ><button
-                    class="btn-y2k btn-primary text-lg p-3"
-                    onclick="calculateCalc()"
-                  >
-                    =
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="taskbar-y2k fixed bottom-0 left-0 right-0 z-50">
-      <div class="flex items-center justify-between px-4 py-2">
-        <div class="flex items-center gap-3">
-          <button
-            id="startBtn"
-            class="btn-y2k btn-primary py-2 px-4 flex items-center gap-2 text-sm"
-            onclick="toggleStartMenu()"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-              <rect x="14" y="14" width="7" height="7" />
-            </svg>
-            <span class="font-pixel">Start</span>
-          </button>
-        </div>
-        <div class="flex items-center gap-4">
-          <div id="clock" class="font-pixel text-lg text-[var(--text-dark)]">
-            00:00
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <div
-      id="startMenu"
-      class="fixed bottom-16 left-4 w-64 opacity-0 invisible transition-all duration-300 z-[100] transform translate-y-4"
-    >
-      <div class="window-y2k">
-        <div
-          class="bg-gradient-to-b from-purple-500 to-pink-500 p-4 border-b-3 border-[var(--outline)]"
-        >
-          <div class="font-pixel text-xl text-white">PPLG UNIVERSE</div>
-          <div class="text-xs text-white/70">Version 1.1.2024</div>
-        </div>
-        <div class="bg-white/95 divide-y divide-gray-200">
-          <button
-            class="w-full px-4 py-3 text-left hover:bg-purple-50 transition-colors flex items-center gap-3"
-            onclick="
-              scrollToSection('struktur');
-              toggleStartMenu();
-            "
-          >
-            <div
-              class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#9B5DE5">
-                <circle cx="12" cy="7" r="4" />
-                <path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2" />
-              </svg>
-            </div>
-            <span class="font-medium">Struktur Kelas</span>
-          </button>
-          <button
-            class="w-full px-4 py-3 text-left hover:bg-teal-50 transition-colors flex items-center gap-3"
-            onclick="
-              scrollToSection('piket');
-              toggleStartMenu();
-            "
-          >
-            <div
-              class="w-8 h-8 bg-teal-100 rounded-lg flex items-center justify-center"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#00BBF9">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M3 10h18" />
-              </svg>
-            </div>
-            <span class="font-medium">Jadwal Piket</span>
-          </button>
-          <button
-            class="w-full px-4 py-3 text-left hover:bg-pink-50 transition-colors flex items-center gap-3"
-            onclick="
-              scrollToSection('chat');
-              toggleStartMenu();
-            "
-          >
-            <div
-              class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#F15BB5">
-                <path
-                  d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-                />
-              </svg>
-            </div>
-            <span class="font-medium">Chat Room</span>
-          </button>
-          <button
-            class="w-full px-4 py-3 text-left hover:bg-orange-50 transition-colors flex items-center gap-3"
-            onclick="
-              scrollToSection('games');
-              toggleStartMenu();
-            "
-          >
-            <div
-              class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#FEE440">
-                <rect x="2" y="6" width="20" height="12" rx="2" />
-              </svg>
-            </div>
-            <span class="font-medium">Tools</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div id="notification" class="notification-y2k">
-      <div class="flex items-start gap-3">
-        <div
-          class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#9B5DE5">
-            <path
-              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
-            />
-          </svg>
-        </div>
-        <div>
-          <div class="font-bold text-sm">System Notification</div>
-          <div class="text-sm text-gray-600 mt-1" id="notificationText">
-            Welcome to PPLG OS!
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      // =======================
-      // 1. KONFIGURASI & INISIALISASI FIREBASE
-      // =======================
-      const firebaseConfig = {
-        apiKey: "AIzaSyB7oxXJjvUYwPX3PyAbYU8IDLtkiqcmMMY",
-        authDomain: "chat-pplg.firebaseapp.com",
-        databaseURL:
-          "https://chat-pplg-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "chat-pplg",
-        storageBucket: "chat-pplg.firebasestorage.app",
-        messagingSenderId: "255698652464",
-        appId: "1:255698652464:web:2fba05006a4ba103944cf5",
-        measurementId: "G-NNJB8683BP",
-      };
-
-      let db;
-      let isFirebaseReady = false;
-      let messagesRef;
-
-      try {
-        const app = firebase.initializeApp(firebaseConfig);
-        db = firebase.database();
-        messagesRef = db.ref("messages");
-        isFirebaseReady = true;
-        console.log("✅ Firebase berhasil diinisialisasi!");
-      } catch (e) {
-        console.error("❌ Firebase Error:", e.message);
-        showNotification("❌ Gagal terhubung ke database cloud!");
-      }
-
-      // =======================
-      // 2. FILTER KATA KASAR
-      // =======================
-      const badWords = [
-        "anjing",
-        "anjg",
-        "ajg",
-        "anjeng",
-        "asw",
-        "asu",
-        "anj",
-        "bangsat",
-        "bangsad",
-        "bngst",
-        "bgsd",
-        "bangst",
-        "babi",
-        "bb",
-        "babi ngepet",
-        "bajingan",
-        "bjngan",
-        "bajing",
-        "goblok",
-        "goblog",
-        "gblok",
-        "gblk",
-        "goblo",
-        "idiot",
-        "tolol",
-        "gila",
-        "sinting",
-        "kontol",
-        "kntl",
-        "kntol",
-        "kont",
-        "memek",
-        "mmk",
-        "memx",
-        "pepek",
-        "ppk",
-        "ngentot",
-        "ngentod",
-        "ngntd",
-        "ngewe",
-        "jembut",
-        "jmbt",
-        "jembut",
-        "pantek",
-        "pntk",
-        "pantek",
-        "ngentot",
-        "ngentod",
-        "ngntot",
-        "pler",
-        "peler",
-        "pler",
-        "fuck",
-        "shit",
-        "damn",
-        "bitch",
-      ];
-
-      function filterProfanity(text) {
-        let filteredText = text;
-        badWords.forEach((word) => {
-          const regex = new RegExp(`\\b${word}\\b`, "gi");
-          filteredText = filteredText.replace(regex, (match) => {
-            return "*".repeat(match.length);
-          });
-        });
-        return filteredText;
-      }
-
-      // =======================
-      // 3. FUNGSI CHAT SYSTEM
-      // =======================
-      function listenToChat() {
-        if (!isFirebaseReady) {
-          console.error("Firebase belum siap!");
-          return;
-        }
-        messagesRef.on(
-          "value",
-          (snapshot) => {
-            const data = snapshot.val();
-            renderChat(data);
-          },
-          (error) => {
-            console.error("Error listening to chat:", error);
-            document.getElementById("chatBox").innerHTML =
-              '<div class="text-red-500 font-pixel text-center p-4">Error koneksi!</div>';
-          },
-        );
-      }
-
-      function renderChat(data) {
-        const chatBox = document.getElementById("chatBox");
-
-        if (!data || Object.keys(data).length === 0) {
-          chatBox.innerHTML = `
-            <div class="text-center text-gray-400 font-pixel p-8">
-                <svg width="48" height="48" class="mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                </svg>
-                Belum ada pesan. Jadilah yang pertama mengirim!
-            </div>`;
-          return;
-        }
-
-        chatBox.innerHTML = "";
-        const messages = Object.entries(data)
-          .map(([key, value]) => ({ id: key, ...value }))
-          .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-
-        messages.forEach((msg) => {
-          const isMe = localStorage.getItem("pplg_last_user") === msg.name;
-
-          let displayTime = msg.date || msg.time || "Waktu tidak diketahui";
-          if (!msg.date && !msg.time && msg.timestamp) {
-            const d = new Date(msg.timestamp);
-            const days = [
-              "Sunday",
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ];
-            const dayName = days[d.getDay()];
-            displayTime = `${dayName}, ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-          }
-
-          const safeText = filterProfanity(msg.text);
-
-          const bubble = document.createElement("div");
-          bubble.className = `chat-bubble ${isMe ? "chat-bubble-me" : "chat-bubble-other"} animate-popIn`;
-
-          bubble.innerHTML = `
-                <div class="flex items-center justify-between mb-1 flex-wrap gap-1">
-                    <div class="font-bold text-xs ${isMe ? "text-white" : "text-purple-600"}">
-                        ${msg.name}
-                    </div>
-                    <div class="text-xs opacity-70 w-full md:w-auto text-left md:text-right">${displayTime}</div>
-                </div>
-                <div class="text-sm mt-1">${safeText}</div>
-            `;
-          chatBox.appendChild(bubble);
-        });
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }
-
-      function sendMessage() {
-        const nameInput = document.getElementById("chatName");
-        const msgInput = document.getElementById("chatMessage");
-
-        const name = nameInput.value.trim() || "Anonim";
-        let text = msgInput.value.trim();
-
-        if (!text) {
-          showNotification("⚠️ Pesan tidak boleh kosong!");
-          msgInput.focus();
-          return;
-        }
-
-        text = filterProfanity(text);
-
-        if (!isFirebaseReady) {
-          alert("❌ Database tidak terhubung! Periksa koneksi internet.");
-          return;
-        }
-
-        localStorage.setItem("pplg_last_user", name);
-        if (!nameInput.value.trim()) nameInput.value = name;
-
-        const now = new Date();
-
-        const days = [
-          "Sunday",
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ];
-        const dayName = days[now.getDay()];
-        const date = `${dayName}, ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
-        const time = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        const fullDate = `${date} ${time}`;
-
-        messagesRef
-          .push({
-            name: name,
-            text: text,
-            time: time,
-            date: fullDate,
-            timestamp: Date.now(),
-          })
-          .then(() => {
-            msgInput.value = "";
-            msgInput.focus();
-            showNotification(`📤 Pesan terkirim!`);
-          })
-          .catch((error) => {
-            console.error("Error sending message:", error);
-            showNotification("❌ Gagal mengirim pesan!");
-          });
-      }
-
-      function exportChat() {
-        if (!isFirebaseReady) {
-          showNotification("❌ Database tidak terhubung!");
-          return;
-        }
-        messagesRef.once("value").then((snapshot) => {
-          const data = snapshot.val();
-          if (!data) {
-            showNotification("📭 Tidak ada data.");
-            return;
-          }
-
-          let textContent = "=== RIWAYAT CHAT XI PPLG ===\n";
-          textContent += `Di-export: ${new Date().toLocaleString("id-ID")}\n\n`;
-
-          const messages = Object.entries(data)
-            .map(([k, v]) => ({ id: k, ...v }))
-            .sort((a, b) => a.timestamp - b.timestamp);
-          messages.forEach((msg) => {
-            const safeText = filterProfanity(msg.text);
-            const timeDisplay = msg.date || msg.time || "--:--";
-            textContent += `[${timeDisplay}] ${msg.name}: ${safeText}\n`;
-          });
-
-          const blob = new Blob([textContent], { type: "text/plain" });
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `chat_pplg_${new Date().toISOString().split("T")[0]}.txt`;
-          a.click();
-          showNotification("📥 Berhasil download!");
-        });
-      }
-
-      const piketData = {
-        senin: [
-          "Abdul Muhaimin",
-          "Alif Putra Perkasa",
-          "Amru Naufal",
-          "Ikmal Murial Devano",
-          "Khayla Mazaya",
-          "Muhammad Atha",
-          "Muhammad Husein",
-          "Zidan Muhammad Sauki",
-        ],
-        selasa: [
-          "Daniella Zaina",
-          "Dzikra Humairo.S",
-          "M Irfan Azzaky",
-          "Rafiq Al Habib",
-          "Raja Fathur",
-          "Rania Larasati Queen",
-          "Yahya Fibert C",
-          "Zaim Raji Habibi",
-        ],
-        rabu: [
-          "Abiyyu Athalian",
-          "Arya Rafka",
-          "Beny Adrian Tobing",
-          "Fairuz Dzikri",
-          "M Rifki Fahrezi",
-          "Naila Nurul",
-          "Pricilla Putri Yemima",
-          "Tantra Hunafa",
-        ],
-        kamis: [
-          "Agung Dwi",
-          "Athifa Mahirah Putri",
-          "Dzaki Afkar",
-          "Izra Rakhi Muhammad",
-          "Muhammad Zamri",
-          "Nasyafa Ivana",
-          "Rafi Hibatullah",
-          "Tafayat Raziq",
-        ],
-        jumat: [
-          "Aisyah Azmi",
-          "Aisyah Calsih",
-          "Awen Akiyan",
-          "Fairuz Naufal",
-          "M Fathul Al-fath",
-          "M Syahru Ramadhan",
-          "Rizky Ardiansyah",
-        ],
-      };
-
-      function renderPiket(day) {
-        const container = document.getElementById("piketContent");
-        const names = piketData[day];
-        container.innerHTML = `<div class="grid md:grid-cols-2 gap-3">${names.map((name, i) => `<div class="flex items-center gap-3 p-3 bg-white border-3 border-[var(--outline)] rounded-xl hover:shadow-lg transition-all cursor-pointer group"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold text-sm group-hover:scale-110 transition-transform">${i + 1}</div><span class="font-medium text-sm">${name}</span></div>`).join("")}</div>`;
-      }
-
-      function toggleStartMenu() {
-        const menu = document.getElementById("startMenu");
-        const isVisible = menu.style.opacity === "1";
-        if (isVisible) {
-          menu.style.opacity = "0";
-          menu.style.visibility = "hidden";
-          menu.style.transform = "translateY(16px)";
-        } else {
-          menu.style.opacity = "1";
-          menu.style.visibility = "visible";
-          menu.style.transform = "translateY(0)";
-        }
-      }
-
-      document.addEventListener("click", (e) => {
-        const menu = document.getElementById("startMenu");
-        const startBtn = document.getElementById("startBtn");
-        if (!menu.contains(e.target) && !startBtn.contains(e.target)) {
-          menu.style.opacity = "0";
-          menu.style.visibility = "hidden";
-        }
-      });
-
-      function showNotification(text) {
-        const n = document.getElementById("notification");
-        document.getElementById("notificationText").textContent = text;
-        n.classList.add("show");
-        setTimeout(() => n.classList.remove("show"), 4000);
-      }
-      function scrollToSection(id) {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }
-
-      // =======================
-      // 5. INISIALISASI SAAT HALAMAN DIMUAT
-      // =======================
-      document.addEventListener("DOMContentLoaded", () => {
-        document.querySelectorAll(".tab-y2k").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            document
-              .querySelectorAll(".tab-y2k")
-              .forEach((t) => t.classList.remove("active"));
-            tab.classList.add("active");
-            renderPiket(tab.dataset.day);
-          });
-        });
-        renderPiket("senin");
-
-        function updateClock() {
-          const now = new Date();
-          document.getElementById("clock").textContent =
-            `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        }
-        updateClock();
-        setInterval(updateClock, 1000);
-        const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
-        const lastBootTime = localStorage.getItem("pplg_last_boot_time");
-        const now = Date.now();
-        const isStillValid =
-          lastBootTime && now - parseInt(lastBootTime) < TWENTY_FOUR_HOURS;
-
-        if (isStillValid) {
-          const bootScreen = document.getElementById("bootScreen");
-          const mainContent = document.getElementById("mainContent");
-
-          bootScreen.style.display = "none";
-          mainContent.style.opacity = "1";
-
-          if (isFirebaseReady) {
-            listenToChat();
-
-            const lastUser = localStorage.getItem("pplg_last_user");
-            if (lastUser) document.getElementById("chatName").value = lastUser;
-          } else {
-            document.getElementById("chatBox").innerHTML =
-              '<div class="text-red-500 font-pixel text-center p-4">❌ Gagal konek ke database!</div>';
-          }
-        } else {
-          setTimeout(() => {
-            const bootScreen = document.getElementById("bootScreen");
-            const bootProgress = document.getElementById("bootProgress");
-            const bootText = document.getElementById("bootText");
-
-            let progress = 0;
-            const interval = setInterval(() => {
-              progress += Math.random() * 15 + 5;
-              if (progress > 100) progress = 100;
-              bootProgress.style.width = `${progress}%`;
-
-              if (progress < 30) bootText.textContent = "Loading system...";
-              else if (progress < 60)
-                bootText.textContent = "Initializing database...";
-              else if (progress < 90)
-                bootText.textContent = "Connecting to cloud...";
-              else bootText.textContent = "Ready to launch!";
-
-              if (progress >= 100) {
-                clearInterval(interval);
-
-                setTimeout(() => {
-                  bootScreen.style.opacity = "0";
-                  setTimeout(() => {
-                    bootScreen.style.display = "none";
-                    document.getElementById("mainContent").style.opacity = "1";
-                    localStorage.setItem(
-                      "pplg_last_boot_time",
-                      Date.now().toString(),
-                    );
-
-                    if (isFirebaseReady) {
-                      listenToChat();
-
-                      const lastUser = localStorage.getItem("pplg_last_user");
-                      if (lastUser) {
-                        document.getElementById("chatName").value = lastUser;
-                      }
-                    } else {
-                      document.getElementById("chatBox").innerHTML =
-                        '<div class="text-red-500 font-pixel text-center p-4">❌ Gagal konek ke database!</div>';
-                    }
-                  }, 300);
-                }, 500);
-              }
-            }, 100);
-          }, 1000);
-        }
-      });
-    </script>
-  </body>
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (inp.value.trim() === SECRET) {
+      err.style.color = '#15803d'; err.textContent = 'Akses terverifikasi — arsip penuh masih aman di lokal sampai siap rilis.';
+    } else {
+      err.textContent = 'Kode salah.';
+      form.classList.remove('shake');
+      void form.offsetWidth;
+      form.classList.add('shake');
+      inp.select();
+    }
+  });
+})();
+</script>
+</body>
 </html>
