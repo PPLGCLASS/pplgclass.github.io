@@ -3,19 +3,29 @@
 <head>
 <meta charset="utf-8">
 <title>PPLG Samsung '24–'27 | Segera Dibuka</title>
-<meta name="description" content="Arsip kenangan PPLG Samsung 2024–2027 SMKN 2 Pekanbaru. Dibuka pada 1 Maret 2027.">
+<meta name="description" content="Arsip kenangan PPLG Samsung 2024–2027 SMKN 2 Pekanbaru. Titip pesan di Kapsul Waktu sambil menunggu 1 Maret 2027.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets/ic32.png">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 @font-face{font-family:"Inter Tight";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5.2.7/files/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.2.8/files/instrument-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--paper:#f5f2ed;--ink:#1c1c1e;--soft:#6f6c68;--line:#e2ded6;--hot:#f0391f}
+:root{color-scheme:light;--paper:#f5f2ed;--paper-2:#ece8e0;--ink:#1c1c1e;--soft:#6f6c68;--line:#e2ded6;--hot:#f0391f}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Inter Tight",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+html{scroll-behavior:smooth;background:var(--paper)}
 body{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:100dvh;text-align:center;
-  padding:clamp(28px,6vw,64px) clamp(18px,4vw,36px) 72px;
+  margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);
+  font:400 16px/1.5 "Inter Tight",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  overflow-x:clip;
+}
+button,a,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+
+/* Hero Countdown Stage */
+.hero{
+  min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:clamp(36px,7vh,80px) clamp(18px,4vw,36px) 52px;
 }
 h1{
   margin:0 0 14px;
@@ -50,25 +60,104 @@ h1 em{
   display:block;margin-top:8px;font-size:11px;font-weight:600;
   letter-spacing:.1em;text-transform:uppercase;color:var(--soft);
 }
-.date-note{margin-top:22px;font-size:13.5px;color:var(--soft)}
-.done-cta{
-  margin-top:28px;display:inline-flex;align-items:center;gap:8px;
-  background:var(--hot);color:#fff;text-decoration:none;
-  padding:0 24px;min-height:48px;border-radius:99px;font-weight:500;font-size:15px;
-  transition:transform .2s,background .2s;
+.date-note{margin:22px 0 0;font-size:13.5px;color:var(--soft)}
+.hero-acts{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 22px;border-radius:99px;border:0;
+  font-weight:500;font-size:14.5px;text-decoration:none;cursor:pointer;
+  transition:transform .18s,background .18s,border-color .18s;
 }
-.done-cta:hover{transform:translateY(-1px);background:#d82f17}
-.done-cta[hidden]{display:none}
+.pill:hover{transform:translateY(-1px)}
+.pill.hot{background:var(--hot);color:#fff}
+.pill.hot:hover{background:#d82f17}
+.pill.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.pill.ghost:hover{background:#faf8f4;border-color:#bdb8ae}
+.pill[hidden]{display:none}
+
+/* Kapsul Waktu Section */
+.cap-sec{
+  border-top:1px solid var(--line);
+  padding:clamp(48px,7vw,84px) clamp(18px,4vw,42px) clamp(64px,8vw,96px);
+}
+.wrap{max-width:1060px;margin:0 auto}
+.cap-head{text-align:center;max-width:52ch;margin:0 auto clamp(28px,4vw,44px)}
+.cap-head h2{margin:0 0 8px;font-size:clamp(30px,4.5vw,52px);line-height:1.02;letter-spacing:-.035em;font-weight:500}
+.cap-head h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--hot)}
+.cap-head p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+
+.cap-layout{display:grid;grid-template-columns:minmax(290px,410px) 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.cap-layout{grid-template-columns:1fr}}
+
+.cap-form{
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:clamp(20px,2.8vw,28px);
+  box-shadow:0 12px 32px rgba(28,28,30,.04);
+}
+.cap-form h3{margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.cap-form .fsub{margin:0 0 18px;font-size:13.5px;color:var(--soft)}
+.field{margin-bottom:13px}
+.field label{
+  display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--soft);margin-bottom:6px;
+}
+.field input,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;background:#faf9f6;color:var(--ink);font-size:14.5px;outline:none;
+  transition:border-color .18s,background .18s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--ink);background:#fff}
+.field textarea{min-height:118px;resize:vertical;line-height:1.55}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.chars{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+
+.wall-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;padding:0 2px;
+}
+.wall-head strong{font-size:15px;font-weight:600}
+.wall-head span{font-size:13px;color:var(--soft)}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cap-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:16px;display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+}
+.cap-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--hot),#f59e0b)}
+.cap-card.is-open::before{background:var(--ink)}
+.cap-card.is-open{cursor:pointer;transition:transform .18s,border-color .18s}
+.cap-card.is-open:hover{transform:translateY(-2px);border-color:var(--ink)}
+.cap-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cap-from{font-size:14.5px;font-weight:600;line-height:1.25}
+.cap-to{font-size:12px;color:var(--soft);margin-top:2px}
+.wax{
+  flex:none;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 9px;border-radius:99px;background:#fdecea;color:var(--hot);
+}
+.cap-card.is-open .wax{background:#e7f6ec;color:#15803d}
+.cap-body{
+  background:var(--paper);border:1px dashed #d8d3c9;border-radius:11px;
+  padding:14px 12px;font-size:13px;line-height:1.5;color:var(--soft);text-align:center;
+}
+.cap-card.is-open .cap-body{text-align:left;color:#353431}
+.cap-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--soft);margin-top:auto}
+.cap-empty{
+  grid-column:1/-1;background:#fff;border:1px dashed #d8d3c9;border-radius:16px;
+  padding:36px 18px;text-align:center;color:var(--soft);font-size:14px;
+}
+
 footer{
-  position:fixed;bottom:16px;left:0;right:0;
-  font-size:12.5px;color:#8e8a84;padding:0 18px;user-select:none;cursor:default;
+  border-top:1px solid var(--line);text-align:center;
+  padding:22px 18px 28px;font-size:12.5px;color:#8e8a84;user-select:none;cursor:default;
 }
-.pw-modal{
+
+/* Modals + Toast */
+.modal{
   position:fixed;inset:0;z-index:50;
-  background:rgba(28,28,30,.52);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(28,28,30,.56);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   display:grid;place-items:center;padding:18px;
 }
-.pw-modal[hidden]{display:none}
+.modal[hidden]{display:none}
 .pw-box{
   width:min(100%,340px);background:#fff;border:1px solid var(--line);
   border-radius:20px;padding:22px;text-align:left;
@@ -79,17 +168,37 @@ footer{
 .pw-row{display:flex;gap:8px}
 .pw-in{
   flex:1;min-width:0;padding:10px 13px;border-radius:12px;
-  border:1.5px solid var(--line);background:#faf9f6;font:inherit;font-size:14px;outline:none;
+  border:1.5px solid var(--line);background:#faf9f6;font-size:14px;outline:none;
 }
 .pw-in:focus{border-color:var(--ink);background:#fff}
 .pw-btn{
   padding:0 16px;min-height:42px;border:0;border-radius:12px;
-  background:var(--ink);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;
+  background:var(--ink);color:#fff;font-size:14px;font-weight:500;cursor:pointer;
 }
 .pw-btn:hover{background:#000}
 .pw-err{min-height:18px;margin-top:8px;font-size:12.5px;color:var(--hot)}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .pw-box.shake{animation:shake .24s ease 2}
+
+.letter-box{
+  width:min(100%,520px);max-height:86vh;overflow-y:auto;
+  background:var(--paper);border:1px solid #dfd9cf;border-radius:22px;
+  padding:clamp(22px,4vw,34px);text-align:left;
+  box-shadow:0 28px 80px rgba(0,0,0,.38);
+}
+.letter-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.letter-sal{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(24px,4vw,34px);line-height:1.15;margin-bottom:12px}
+.letter-txt{font-size:15.5px;line-height:1.7;color:#2e2d2a;white-space:pre-wrap;word-break:break-word}
+.letter-foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--soft)}
+
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);z-index:70;
+  background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;
+  font-size:13px;font-weight:500;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
 @media(max-width:480px){
   .timer{grid-template-columns:repeat(4,1fr);gap:8px}
   .unit{border-radius:14px;padding:13px 4px 11px}
@@ -98,7 +207,7 @@ footer{
 </style>
 </head>
 <body>
-  <main>
+  <section class="hero">
     <h1>Belum waktunya<br><em>dibuka.</em></h1>
     <p class="sub">Semua foto, video, dan cerita kelas lagi disimpan rapi di sini. Website ini baru kebuka pas <strong>1 Maret 2027</strong>.</p>
     <div class="timer" aria-live="off">
@@ -108,11 +217,63 @@ footer{
       <div class="unit"><span class="num" id="s">--</span><span class="lbl">Detik</span></div>
     </div>
     <p class="date-note" id="dateNote">Dibuka pada Senin, 1 Maret 2027 pukul 00:00 WIB</p>
-    <a class="done-cta" id="openBtn" href="./index.html" hidden>Buka Album PPLG Samsung →</a>
-  </main>
+    <div class="hero-acts">
+      <a class="pill hot" href="#kapsul">Titip pesan di Kapsul Waktu ↓</a>
+      <a class="pill ghost" id="openBtn" href="./index.html" hidden>Buka Album PPLG Samsung →</a>
+    </div>
+  </section>
+
+  <section class="cap-sec" id="kapsul">
+    <div class="wrap">
+      <div class="cap-head">
+        <h2>Kapsul <em>Waktu</em></h2>
+        <p>Sambil nunggu 1 Maret 2027, titip pesan hari ini buat dirimu atau anak PPLG Samsung nanti. Amplopnya otomatis tersegel rapat sampai waktunya tiba.</p>
+      </div>
+
+      <div class="cap-layout">
+        <form class="cap-form" id="capForm" autocomplete="off">
+          <h3>Tulis surat untuk masa depan</h3>
+          <p class="fsub">Isi pesannya nggak bisa dibaca siapa pun sampai 1 Maret 2027.</p>
+
+          <div class="field">
+            <label for="capFrom">Dari (Namamu)</label>
+            <input id="capFrom" type="text" list="rosterList" placeholder="Ketik namamu…" maxlength="36" required>
+            <datalist id="rosterList"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="capTo">Untuk</label>
+            <input id="capTo" type="text" placeholder="Diriku di 1 Maret 2027 / Anak PPLG Samsung" maxlength="44">
+          </div>
+
+          <div class="field">
+            <label for="capBody">Isi pesan</label>
+            <textarea id="capBody" placeholder="Tulis harapan, janji, atau cerita hari ini yang pengin kamu baca lagi pas kita udah lulus nanti…" maxlength="600" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <span class="chars"><span id="charCnt">0</span> / 600</span>
+            <button class="pill hot" type="submit" id="capSubmitBtn" style="min-height:42px;padding:0 18px">Segel Pesan ↵</button>
+          </div>
+        </form>
+
+        <div>
+          <div class="wall-head">
+            <strong>Amplop Tersegel</strong>
+            <span id="capStatus">Menghubungkan…</span>
+          </div>
+          <div class="cap-grid" id="capGrid">
+            <div class="cap-empty">Memuat kapsul waktu…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer id="pgFoot">SMKN 2 Pekanbaru, Pengembangan Perangkat Lunak &amp; Gim</footer>
 
-  <div class="pw-modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-label="Akses khusus">
+  <!-- Hidden 5x tap password modal -->
+  <div class="modal" id="pwModal" hidden role="dialog" aria-modal="true" aria-label="Akses khusus">
     <form class="pw-box" id="pwForm" autocomplete="off">
       <h2>Akses khusus</h2>
       <p>Masukkan kode rahasia untuk masuk sebelum waktunya.</p>
@@ -124,15 +285,64 @@ footer{
     </form>
   </div>
 
+  <!-- Letter Reader Modal (only active after 1 Maret 2027) -->
+  <div class="modal" id="letterModal" hidden role="dialog" aria-modal="true" aria-label="Surat kapsul waktu">
+    <div class="letter-box">
+      <div class="letter-top">
+        <div>
+          <div class="cap-from" id="lmFrom"></div>
+          <div class="cap-to" id="lmDate"></div>
+        </div>
+        <button class="pill ghost" id="lmClose" type="button" style="min-height:36px;padding:0 14px;font-size:13px">Tutup ✕</button>
+      </div>
+      <div class="letter-sal" id="lmTo"></div>
+      <div class="letter-txt" id="lmBody"></div>
+      <div class="letter-foot">
+        <span id="lmWritten"></span>
+        <span style="color:#15803d;font-weight:600">Dibuka 1 Maret 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
 <script>
 (() => {
-  const UNLOCK_MS = Date.parse('2027-03-01T00:00:00+07:00');
-  let offset = 0;
-  const pad2 = n => String(Math.max(0, n)).padStart(2, '0');
+  const UNLOCK_DATE = '2027-03-01';
+  const UNLOCK_MS = Date.parse(`${UNLOCK_DATE}T00:00:00+07:00`);
+  const SECRET = 'pplg2427';
+  const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const ROSTER = [
+    'Erlina Baharuddin, S.Kom (Buk Nina)',
+    'Abdul Muhaimin','Abiyyu Athalian','Agung Dwi','Aisyah Azmi','Aisyah Calsih',
+    'Alif Putra Perkasa','Amru Naufal','Arya Rafka','Athifa Mahirah Putri','Awen Akiyan',
+    'Beny Adrian Tobing','Daniella Zaina','Dzaki Afkar','Dzikra Humairo.S',
+    'Fairuz Dzikri Harofi','Fairuz Naufal','Ikmal Murial Devano','Izra Rakhi Muhammad',
+    'Khayla Mazaya','M Fathul Al-Fath','M Irfan Azzaky','M Rifki Fahrezi','M Syahru Ramadhan',
+    'Muhammad Atha','Muhammad Husein','Muhammad Zamri','Naila Nurul Dzihni','Nasyafa Ivana',
+    'Pricilla Putri Yemima','Rafi Hibatullah','Rafiq Al Habib','Raja Fathur',
+    'Rania Larasati Quinn','Rizky Ardiansyah','Tafayat Raziq','Tantra Hunafa',
+    'Yahya Fibert C','Zaim Raji Habibi','Zidan Muhammad Sauki'
+  ];
+  const BAD_WORDS = ['anjing','anjg','ajg','anjeng','asw','asu','bangsat','bangsad','bngst','bgsd','babi','bajingan','goblok','goblog','idiot','tolol','kontol','kntl','memek','mmk','pepek','ngentot','ngentod','ngewe','jembut','pantek','pler','peler','fuck','shit','bitch'];
+
   const el = id => document.getElementById(id);
+  const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const clean = s => { let r = String(s || ''); BAD_WORDS.forEach(w => { r = r.replace(new RegExp(`\\b${w}\\b`, 'gi'), m => '*'.repeat(m.length)); }); return r; };
+  const pad2 = n => String(Math.max(0, n)).padStart(2, '0');
+  const toast = m => { const t = el('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); };
+  const b64Enc = str => { const b = new TextEncoder().encode(str); let s = ''; b.forEach(v => { s += String.fromCharCode(v); }); return btoa(s); };
+  const b64Dec = b64 => { try { const s = atob(String(b64 || '')); return new TextDecoder().decode(Uint8Array.from(s, c => c.charCodeAt(0))); } catch { return ''; } };
+
+  el('rosterList').innerHTML = ROSTER.map(n => `<option value="${esc(n)}">`).join('');
+  const savedName = localStorage.getItem('pplg_last_user');
+  if (savedName) el('capFrom').value = savedName;
+
+  let offset = 0;
+  const nowMs = () => Date.now() + offset;
 
   function tick() {
-    const diff = UNLOCK_MS - (Date.now() + offset);
+    const diff = UNLOCK_MS - nowMs();
     if (diff <= 0) {
       el('d').textContent = '0';
       el('h').textContent = '00';
@@ -140,6 +350,7 @@ footer{
       el('s').textContent = '00';
       el('dateNote').textContent = 'Waktunya sudah tiba.';
       el('openBtn').hidden = false;
+      renderCapsules();
       return true;
     }
     const sec = Math.floor(diff / 1000);
@@ -149,7 +360,6 @@ footer{
     el('s').textContent = pad2(sec % 60);
     return false;
   }
-
   if (!tick()) {
     const iv = setInterval(() => { if (tick()) clearInterval(iv); }, 1000);
   }
@@ -159,37 +369,169 @@ footer{
       const h = r.headers.get('date');
       if (!h) return;
       const srv = Date.parse(h);
-      if (Number.isFinite(srv)) { offset = srv - Date.now(); tick(); }
+      if (Number.isFinite(srv)) { offset = srv - Date.now(); tick(); renderCapsules(); }
     })
     .catch(() => {});
 
-  // Hidden 5x tap on footer opens sleek password modal
-  const SECRET = 'pplg2427';
+  /* ═══ KAPSUL WAKTU (FIREBASE REALTIME) ═══ */
+  let messagesRef = null;
+  let capsules = [];
+
+  function fmtDateId(ymd) {
+    const m = String(ymd || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1] || m[2]} ${m[1]}` : (ymd || '1 Maret 2027');
+  }
+
+  function renderCapsules() {
+    const grid = el('capGrid');
+    const now = nowMs();
+    el('capStatus').textContent = capsules.length ? `${capsules.length} surat tersimpan` : 'Belum ada surat';
+    if (!capsules.length) {
+      grid.innerHTML = '<div class="cap-empty">Belum ada surat yang disegel. Jadi yang pertama nitip pesan buat 1 Maret 2027!</div>';
+      return;
+    }
+    grid.innerHTML = capsules.map(c => {
+      const targetAt = c.unlockAt || UNLOCK_MS;
+      const unlocked = now >= targetAt;
+      const targetStr = fmtDateId(c.unlockDate || UNLOCK_DATE);
+      const toTxt = c.to ? `Untuk ${c.to}` : 'Untuk masa depan';
+      if (!unlocked) {
+        return `
+          <article class="cap-card">
+            <div class="cap-top">
+              <div style="min-width:0">
+                <div class="cap-from">${esc(c.from || 'Anak PPLG')}</div>
+                <div class="cap-to">${esc(toTxt)}</div>
+              </div>
+              <span class="wax">Tersegel</span>
+            </div>
+            <div class="cap-body">✉ Tersegel rapat sampai <strong>${esc(targetStr)}</strong>.</div>
+            <div class="cap-meta">
+              <span>Ditulis ${esc(c.createdLabel || '')}</span>
+              <span>Kapsul Waktu</span>
+            </div>
+          </article>`;
+      }
+      const txt = clean(c.bodyB64 ? b64Dec(c.bodyB64) : (c.text || ''));
+      const prev = txt.length > 96 ? txt.slice(0, 96).trim() + '…' : txt;
+      return `
+        <article class="cap-card is-open" data-cid="${esc(c._key)}" role="button" tabindex="0">
+          <div class="cap-top">
+            <div style="min-width:0">
+              <div class="cap-from">${esc(c.from || 'Anak PPLG')}</div>
+              <div class="cap-to">${esc(toTxt)}</div>
+            </div>
+            <span class="wax">Terbuka</span>
+          </div>
+          <div class="cap-body">${esc(prev)}</div>
+          <div class="cap-meta">
+            <span>Ditulis ${esc(c.createdLabel || '')}</span>
+            <span style="color:var(--ink);font-weight:600">Buka Amplop ↗</span>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  try {
+    if (window.firebase) {
+      firebase.initializeApp({
+        apiKey: "AIzaSyB7oxXJjvUYwPX3PyAbYU8IDLtkiqcmMMY",
+        authDomain: "chat-pplg.firebaseapp.com",
+        databaseURL: "https://chat-pplg-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "chat-pplg",
+        storageBucket: "chat-pplg.firebasestorage.app",
+        messagingSenderId: "255698652464",
+        appId: "1:255698652464:web:2fba05006a4ba103944cf5"
+      });
+      messagesRef = firebase.database().ref('messages');
+      messagesRef.on('value', snap => {
+        const v = snap.val();
+        const entries = v ? Object.entries(v).map(([k, item]) => ({ ...item, _key: k })) : [];
+        capsules = entries.filter(x => x.kind === 'capsule').sort((a, b) => (b.createdAt || b.timestamp || 0) - (a.createdAt || a.timestamp || 0));
+        renderCapsules();
+      }, () => {
+        el('capStatus').textContent = 'Offline';
+        el('capGrid').innerHTML = '<div class="cap-empty">Tidak dapat terhubung ke cloud saat ini.</div>';
+      });
+    }
+  } catch (e) { console.warn(e); }
+
+  el('capBody').addEventListener('input', e => { el('charCnt').textContent = String(e.target.value.length); });
+
+  el('capForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const from = (el('capFrom').value || '').trim() || 'Anak PPLG';
+    const to = (el('capTo').value || '').trim() || 'Diriku di 1 Maret 2027';
+    const body = clean((el('capBody').value || '').trim());
+    if (!body) { toast('Tulis isi pesannya dulu ya!'); el('capBody').focus(); return; }
+    if (!messagesRef) { toast('Belum terhubung ke cloud.'); return; }
+    localStorage.setItem('pplg_last_user', from);
+    const now = new Date(nowMs());
+    const createdLabel = `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+    const btn = el('capSubmitBtn');
+    btn.disabled = true;
+    messagesRef.push({
+      kind: 'capsule',
+      from,
+      to,
+      bodyB64: b64Enc(body),
+      unlockDate: UNLOCK_DATE,
+      unlockAt: UNLOCK_MS,
+      createdAt: Date.now(),
+      createdLabel,
+      timestamp: Date.now()
+    }).then(() => {
+      el('capBody').value = '';
+      el('charCnt').textContent = '0';
+      toast('Surat berhasil disegel sampai 1 Maret 2027!');
+    }).catch(() => {
+      toast('Gagal menyimpan pesan. Coba lagi ya.');
+    }).finally(() => {
+      btn.disabled = false;
+    });
+  });
+
+  // Letter reader modal (for unlocked capsules)
+  const lm = el('letterModal');
+  function openLetter(key) {
+    const c = capsules.find(x => x._key === key);
+    if (!c || nowMs() < (c.unlockAt || UNLOCK_MS)) return;
+    el('lmFrom').textContent = c.from || 'Anak PPLG';
+    el('lmDate').textContent = 'Kapsul Waktu PPLG Samsung';
+    el('lmTo').textContent = c.to ? `Untuk ${c.to},` : 'Untuk kita di masa depan,';
+    el('lmBody').textContent = clean(c.bodyB64 ? b64Dec(c.bodyB64) : (c.text || ''));
+    el('lmWritten').textContent = `Disegel pada ${c.createdLabel || ''}`;
+    lm.hidden = false;
+  }
+  el('capGrid').addEventListener('click', e => {
+    const card = e.target.closest('.cap-card.is-open[data-cid]');
+    if (card) openLetter(card.dataset.cid);
+  });
+  el('lmClose').addEventListener('click', () => { lm.hidden = true; });
+  lm.addEventListener('click', e => { if (e.target === lm) lm.hidden = true; });
+
+  /* ═══ HIDDEN 5x TAP PASSWORD MODAL ═══ */
   const modal = el('pwModal'), form = el('pwForm'), inp = el('pwInput'), err = el('pwErr');
   let taps = 0, tapTimer = null;
-
-  const openModal = () => {
-    modal.hidden = false;
-    err.textContent = '';
-    inp.value = '';
-    setTimeout(() => inp.focus(), 40);
-  };
-  const closeModal = () => { modal.hidden = true; };
+  const openPw = () => { modal.hidden = false; err.textContent = ''; err.style.color = ''; inp.value = ''; setTimeout(() => inp.focus(), 40); };
+  const closePw = () => { modal.hidden = true; };
 
   el('pgFoot').addEventListener('click', () => {
     taps++;
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => { taps = 0; }, 1600);
-    if (taps >= 5) { taps = 0; openModal(); }
+    if (taps >= 5) { taps = 0; openPw(); }
   });
-  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-
+  modal.addEventListener('click', e => { if (e.target === modal) closePw(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closePw(); lm.hidden = true; }
+  });
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (inp.value.trim() === SECRET) {
       err.style.color = '#15803d'; err.textContent = 'Akses terverifikasi — arsip penuh masih aman di lokal sampai siap rilis.';
     } else {
+      err.style.color = '';
       err.textContent = 'Kode salah.';
       form.classList.remove('shake');
       void form.offsetWidth;
