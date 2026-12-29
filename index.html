@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PPLG Samsung '24–'27 | Kapsul Waktu &amp; Hitung Mundur</title>
 <meta name="description" content="Belum waktunya dibuka. Titip suratmu buat 1 Maret 2027 sekarang — amplopnya tersegel rapat sampai waktunya tiba.">
 <meta name="theme-color" content="#f5f2ed">
@@ -19,7 +20,6 @@
 <meta name="twitter:title" content="PPLG Samsung '24–'27 — Kapsul Waktu &amp; Hitung Mundur">
 <meta name="twitter:description" content="Belum waktunya dibuka. Titip suratmu buat 1 Maret 2027 sekarang — amplopnya tersegel rapat sampai waktunya tiba.">
 <meta name="twitter:image" content="https://pplgclass.github.io/assets/og-countdown.jpg">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets/ic32.png">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -214,10 +214,22 @@ footer{
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:480px){
-  .timer{grid-template-columns:repeat(4,1fr);gap:8px}
-  .unit{border-radius:14px;padding:13px 4px 11px}
-  .lbl{font-size:10px;letter-spacing:.07em}
+@media(max-width:600px),(max-aspect-ratio:4/5){
+  .hero{min-height:auto;padding:clamp(64px,12vh,110px) 20px clamp(52px,8vh,84px)}
+  h1{font-size:clamp(50px,13.5vw,92px);margin-bottom:16px}
+  .sub{font-size:clamp(16px,4.3vw,22px);max-width:34ch}
+  .timer{width:100%;max-width:560px;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+  .unit{border-radius:16px;padding:clamp(18px,3vh,26px) 6px clamp(14px,2.2vh,20px)}
+  .num{font-size:clamp(34px,9.6vw,58px)}
+  .lbl{font-size:clamp(10.5px,2.7vw,13px);margin-top:8px;letter-spacing:.08em}
+  .date-note{font-size:clamp(14px,3.7vw,17px);margin-top:24px}
+  .hero-acts{margin-top:28px;width:100%}
+  .hero-acts .pill{min-height:52px;padding:0 26px;font-size:clamp(15.5px,4vw,18px);width:min(100%,340px)}
+  .cap-sec{padding:48px 18px 72px}
+  .cap-head h2{font-size:clamp(36px,10vw,56px)}
+  .cap-head p{font-size:clamp(15px,4vw,18px)}
+  .cap-form{padding:22px 18px}
+  .field input,.field textarea{font-size:16px;padding:12px 14px}
 }
 </style>
 </head>
